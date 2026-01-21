@@ -1,22 +1,37 @@
-```txt
-npm install
-npm run dev
-```
+# Andy Frith API: Edge-First AI-Augmented Backend
 
-```txt
-npm run deploy
-```
+[![Deployed to: Cloudflare Workers](https://img.shields.io/badge/Deployed_to-Cloudflare_Workers-F38020?style=flat-square&logo=cloudflare&logoColor=white)](https://workers.cloudflare.com/)
+[![Framework: Hono](https://img.shields.io/badge/Framework-Hono-FF4500?style=flat-square&logo=hono)](https://hono.dev)
+[![AI: Gemini 2.5 Flash](https://img.shields.io/badge/AI-Gemini_2.5_Flash-4285F4?style=flat-square&logo=googlegemini)](https://ai.google.dev/)
+[![Documentation: OpenAPI](https://img.shields.io/badge/Docs-OpenAPI-49aa25?style=flat-square&logo=openapi-initiative)](https://swagger.io)
 
-[For generating/synchronizing types based on your Worker configuration run](https://developers.cloudflare.com/workers/wrangler/commands/#types):
+**Andy Frith API** is a high-performance, type-safe service running on **Cloudflare Workers**. It combines the global scale of the edge with the lightning-fast intelligence of **Google Gemini 2.5 Flash**, providing a "Single Source of Truth" for AI-driven insights.
 
-```txt
-npm run cf-typegen
-```
+## ✨ Latest Features
 
-Pass the `CloudflareBindings` as generics when instantiation `Hono`:
+- **🌐 Cloudflare Workers Deployment**: Optimized for the edge, leveraging Hono for sub-100ms response times globally.
+- **🧠 Gemini 2.5 Flash Integration**: Uses the latest 2.5 Flash model for near-instant portfolio experience summaries, recommendations, and suggestions with enhanced reasoning efficiency.
+- **🛡️ Hono + Zod OpenAPI**: Strict contract-first development. The API is self-documenting and provides end-to-end type safety.
+- **🛑 Advanced Rate Limiting**: Built-in middleware protection to manage upstream API quotas (OpenWeather & Google AI).
+- **🚨 Sentry for Workers**: Specialized observability to capture and monitor edge-case errors in the serverless runtime.
 
-```ts
-// src/index.ts
-const app = new Hono<{ Bindings: CloudflareBindings }>()
-```
-# andyfrith-api
+---
+
+## 🏗️ Architecture & Best Practices
+
+### 1. Edge-Native Performance
+
+By running **Hono** on **Cloudflare Workers**, the application utilizes a "no-cold-start" architecture, delivering data from the nearest edge node to the end user.
+
+### 2. Intelligent Insights
+
+The API utilizes **Gemini 2.5 Flash** to transform raw data into actionable advice.
+
+- **Low Latency AI**: Flash 2.5 provides the speed required for real-time edge interactions.
+- **Schema Validation**: Every AI-generated response is validated via Zod to ensure JSON structure integrity and prevent "hallucinations" in the UI.
+
+### 3. Contract-First Integrity
+
+- **Zod-to-OpenAPI**: Automated documentation ensures the UI client is always in sync with the server.
+- **Type-Safe RPC**: Provides a seamless developer experience when connecting with a client.
+
