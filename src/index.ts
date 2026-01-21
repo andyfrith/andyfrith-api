@@ -53,7 +53,7 @@ const app = new OpenAPIHono<{ Bindings: Bindings }>();
 app.use(
   "*",
   cors({
-    origin: "http://localhost:5173",
+    origin: ["http://localhost:5173", "https://andyfrith.com"],
   })
 );
 
